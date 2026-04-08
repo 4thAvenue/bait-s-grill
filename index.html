@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAIT'S GRILL — Kebab & Tacos Persan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080500;--bg2:#0f0900;--bg3:#160d00;--card:#1c1100;--amber:#f59e0b;--amber2:#fcd34d;--fire:#ea580c;--fire2:#fb923c;--cream:#fef3c7;--dim:rgba(254,243,199,.52);--bd:rgba(245,158,11,.18);--bd2:rgba(245,158,11,.38)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'Nunito',sans-serif;font-weight:400;overflow-x:hidden}
+
+/* BOKEH */
+.bokeh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bokeh::before{content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle 180px at 8% 12%,rgba(245,158,11,.18),transparent),
+    radial-gradient(circle 120px at 22% 28%,rgba(251,146,60,.12),transparent),
+    radial-gradient(circle 220px at 75% 8%,rgba(245,158,11,.22),transparent),
+    radial-gradient(circle 100px at 90% 25%,rgba(234,88,12,.1),transparent),
+    radial-gradient(circle 160px at 55% 18%,rgba(245,158,11,.14),transparent),
+    radial-gradient(circle 90px at 35% 45%,rgba(251,146,60,.08),transparent),
+    radial-gradient(circle 200px at 15% 70%,rgba(245,158,11,.1),transparent),
+    radial-gradient(circle 140px at 85% 65%,rgba(234,88,12,.12),transparent);
+  animation:bks 12s ease-in-out infinite alternate;filter:blur(30px)}
+.bokeh::after{content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle 80px at 45% 35%,rgba(245,158,11,.15),transparent),
+    radial-gradient(circle 130px at 10% 55%,rgba(251,146,60,.1),transparent),
+    radial-gradient(circle 95px at 78% 42%,rgba(245,158,11,.13),transparent),
+    radial-gradient(circle 160px at 30% 85%,rgba(234,88,12,.08),transparent);
+  animation:bks2 15s ease-in-out infinite alternate;filter:blur(24px)}
+@keyframes bks{from{transform:translate(0,0) scale(1)}to{transform:translate(12px,-8px) scale(1.04)}}
+@keyframes bks2{from{transform:translate(0,0)}to{transform:translate(-10px,14px)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(8,5,0,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);transition:border-color .4s,box-shadow .4s}
+nav.scrolled{border-color:var(--bd2);box-shadow:0 0 40px rgba(245,158,11,.1)}
+.nl{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:.12em;text-decoration:none;color:var(--amber);text-shadow:0 0 18px rgba(245,158,11,.4)}
+.nm{list-style:none;display:flex;gap:28px;align-items:center}
+.nm a{color:var(--cream);text-decoration:none;font-family:'Oswald',sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;opacity:.6;transition:opacity .2s,color .2s}
+.nm a:hover{opacity:1;color:var(--amber)}
+.nc{background:var(--amber)!important;color:var(--bg)!important;opacity:1!important;padding:9px 24px;font-weight:700!important;box-shadow:0 0 22px rgba(245,158,11,.35);transition:box-shadow .3s,transform .2s!important}
+.nc:hover{box-shadow:0 0 38px rgba(245,158,11,.6)!important;transform:translateY(-1px)!important}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;z-index:110}
+.burger span{display:block;width:24px;height:2px;background:var(--amber);border-radius:2px;transition:transform .35s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{position:fixed;inset:0;z-index:99;background:rgba(8,5,0,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;transform:translateX(100%);transition:transform .42s cubic-bezier(.77,0,.175,1)}
+.mob-menu.open{transform:none}
+.mob-menu a{font-family:'Oswald',sans-serif;font-size:2.4rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-decoration:none;opacity:0;transform:translateX(30px);transition:color .2s}
+.mob-menu.open a{opacity:1;transform:none;transition:opacity .4s,transform .4s,color .2s}
+.mob-menu.open a:nth-child(1){transition-delay:.12s}
+.mob-menu.open a:nth-child(2){transition-delay:.19s}
+.mob-menu.open a:nth-child(3){transition-delay:.26s}
+.mob-menu.open a:nth-child(4){transition-delay:.33s}
+.mob-menu a:hover{color:var(--amber)}
+
+/* HERO */
+.hero{min-height:100dvh;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}
+.hero-bg-photo{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1920&q=85');background-size:cover;background-position:center 55%;opacity:.22;transform:scale(1.06);animation:zout 10s ease forwards}
+@keyframes zout{to{transform:scale(1)}}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(8,5,0,.95) 0%,rgba(8,5,0,.8) 50%,rgba(8,5,0,.3) 100%)}
+.hero-left{position:relative;z-index:2;padding:120px 52px 80px}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:var(--amber);margin-bottom:24px;opacity:0;animation:fu .6s .3s forwards}
+.hero-tag::before{content:'';width:32px;height:2px;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.hero-title{font-family:'Oswald',sans-serif;font-size:clamp(3.5rem,8.5vw,7.5rem);font-weight:700;line-height:.95;letter-spacing:.03em;text-transform:uppercase;opacity:0;animation:fu .9s .5s forwards}
+.hero-title .fire{display:block;background:linear-gradient(135deg,var(--amber2),var(--amber),var(--fire2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 24px rgba(245,158,11,.4))}
+.hero-title .white{display:block}
+.hero-sub{font-size:.95rem;color:var(--dim);line-height:1.8;max-width:400px;margin-top:22px;opacity:0;animation:fu .8s .7s forwards}
+.hero-badges{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;opacity:0;animation:fu .7s .9s forwards}
+.hbadge{display:flex;align-items:center;gap:7px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);padding:8px 16px;border-radius:100px;font-size:.72rem;font-weight:600;letter-spacing:.08em;color:var(--amber2)}
+.hero-ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;opacity:0;animation:fu .8s 1.1s forwards}
+.btn-amber{padding:15px 36px;background:var(--amber);color:var(--bg);font-family:'Oswald',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:5px;box-shadow:0 0 28px rgba(245,158,11,.4);transition:box-shadow .3s,transform .2s}
+.btn-amber:hover{box-shadow:0 0 48px rgba(245,158,11,.65);transform:translateY(-2px)}
+.btn-ghost{padding:15px 36px;background:transparent;color:var(--cream);font-family:'Oswald',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(254,243,199,.25);border-radius:5px;transition:border-color .3s,transform .2s}
+.btn-ghost:hover{border-color:var(--cream);transform:translateY(-2px)}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* BROCHE CANVAS - zone hero droite */
+.hero-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:100px 40px 80px;opacity:0;animation:fade-in 1s .6s forwards}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.broche-scene{position:relative;width:200px;height:420px;display:flex;align-items:center;justify-content:center}
+#broche-canvas{display:block;filter:drop-shadow(0 0 20px rgba(245,158,11,.3))}
+.broche-label{position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);white-space:nowrap;animation:pulse-l 2.5s ease-in-out infinite}
+@keyframes pulse-l{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* Flammes */
+.flames{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none}
+.flame{width:14px;border-radius:50% 50% 30% 30%;animation:flicker 1.2s ease-in-out infinite alternate;transform-origin:bottom center;opacity:.85}
+.flame:nth-child(1){height:28px;background:linear-gradient(to top,#ea580c,#f59e0b,rgba(252,211,77,.5));animation-delay:0s}
+.flame:nth-child(2){height:38px;background:linear-gradient(to top,#c2410c,#ea580c,#f59e0b,rgba(252,211,77,.4));animation-delay:.15s;width:18px}
+.flame:nth-child(3){height:24px;background:linear-gradient(to top,#ea580c,#f59e0b,rgba(252,211,77,.5));animation-delay:.3s}
+@keyframes flicker{
+  from{transform:scaleX(1) scaleY(1) rotate(-2deg)}
+  to{transform:scaleX(.85) scaleY(1.12) rotate(3deg)}
+}
+
+/* Vapeur */
+.steam-wrap{position:absolute;top:0;left:50%;transform:translateX(-50%);pointer-events:none}
+.steam-p{position:absolute;width:2px;border-radius:4px;background:linear-gradient(to top,rgba(245,158,11,.5),transparent);animation:steam-r 3s ease-in-out infinite;opacity:0}
+@keyframes steam-r{0%{opacity:0;transform:translateY(0) scaleX(1)}40%{opacity:.7}100%{opacity:0;transform:translateY(-100px) scaleX(4)}}
+
+/* TICKER */
+.ticker{position:relative;z-index:1;background:var(--amber);padding:13px 0;overflow:hidden}
+.ticker-inner{display:flex;animation:tick 28s linear infinite;white-space:nowrap}
+.ticker-item{font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);padding:0 40px;flex-shrink:0}
+.tdot{color:var(--fire);padding:0 8px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.sec{position:relative;z-index:1;padding:96px 52px}
+.si{max-width:1240px;margin:0 auto}
+.s-tag{font-family:'Oswald',sans-serif;font-size:.65rem;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.s-title{font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:700;line-height:1;letter-spacing:.04em;text-transform:uppercase}
+.s-title .a{color:var(--amber)}
+.s-title .f{background:linear-gradient(135deg,var(--amber2),var(--fire2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* MENU */
+.menu{background:var(--bg2)}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:20px}
+.tabs{display:flex;gap:3px;background:rgba(245,158,11,.08);border:1px solid var(--bd);padding:4px;border-radius:6px;flex-wrap:wrap}
+.tab{padding:9px 20px;background:transparent;border:none;cursor:pointer;font-family:'Oswald',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(254,243,199,.45);border-radius:4px;transition:all .25s}
+.tab.on{background:var(--amber);color:var(--bg)}
+.panel{display:none}
+.panel.on{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mcard{background:var(--card);border:1px solid rgba(245,158,11,.08);border-radius:12px;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s}
+.mcard:hover{border-color:var(--bd2);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(245,158,11,.08)}
+.mcard-img{height:195px;overflow:hidden;position:relative}
+.mcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mcard:hover .mcard-img img{transform:scale(1.07)}
+.badge{position:absolute;top:11px;left:11px;font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:3px}
+.badge-fire{background:var(--fire);color:white}
+.badge-new{background:var(--amber);color:var(--bg)}
+.badge-xl{background:#fff;color:var(--bg)}
+.mcard-body{padding:18px 20px 20px}
+.mcard-name{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.mcard-desc{font-size:.79rem;color:var(--dim);line-height:1.62}
+.mcard-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.mcard-price{font-family:'Oswald',sans-serif;font-size:1.2rem;font-weight:700;color:var(--amber)}
+.mcard-btn{width:34px;height:34px;border-radius:7px;background:rgba(245,158,11,.1);border:1px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;color:var(--amber);transition:background .25s,transform .15s}
+.mcard-btn:hover{background:var(--amber);color:var(--bg);transform:scale(1.1)}
+
+/* SPÉCIAUX */
+.specials{background:var(--bg3)}
+.sp-grid{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-top:52px}
+.sp-big{position:relative;border-radius:16px;overflow:hidden;min-height:440px}
+.sp-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp-big-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,5,0,.97) 0%,rgba(8,5,0,.5) 45%,rgba(8,5,0,.1) 100%)}
+.sp-big-body{position:absolute;bottom:0;left:0;right:0;padding:32px}
+.sp-tag2{font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.sp-name{font-family:'Oswald',sans-serif;font-size:1.9rem;font-weight:700;text-transform:uppercase;line-height:1.1;margin-bottom:10px}
+.sp-price{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;color:var(--amber)}
+.sp-price del{font-size:.9rem;color:var(--dim);margin-left:8px;font-weight:400}
+.sp-side{display:flex;flex-direction:column;gap:16px}
+.sp-card{position:relative;border-radius:14px;overflow:hidden;flex:1}
+.sp-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp-card-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,5,0,.92) 0%,rgba(8,5,0,.25) 60%)}
+.sp-card-body{position:absolute;bottom:0;left:0;right:0;padding:18px 20px}
+.sp-card-name{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;margin-bottom:3px}
+.sp-card-price{font-size:.82rem;color:var(--amber);font-weight:600}
+
+/* AVIS */
+.avis{background:var(--bg2)}
+.avis-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px;flex-wrap:wrap;gap:20px}
+.avis-score-big{font-family:'Oswald',sans-serif;font-size:5.5rem;font-weight:700;line-height:1;color:var(--amber);text-shadow:0 0 40px rgba(245,158,11,.35)}
+.avis-stars-big{color:var(--amber);font-size:1.3rem;letter-spacing:3px;margin-top:4px}
+.avis-count{font-size:.78rem;color:var(--dim);margin-top:6px;letter-spacing:.08em}
+.avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.avis-card{background:var(--card);border:1px solid rgba(245,158,11,.08);border-radius:13px;padding:26px;transition:border-color .3s,transform .3s}
+.avis-card:hover{border-color:var(--bd2);transform:translateY(-4px)}
+.avis-head{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.avis-av{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--bd2);flex-shrink:0}
+.avis-av img{width:100%;height:100%;object-fit:cover}
+.avis-nm{font-family:'Oswald',sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
+.avis-dt{font-size:.72rem;color:var(--dim);margin-top:2px}
+.avis-st{color:var(--amber);font-size:.88rem;letter-spacing:2px;margin-bottom:12px}
+.avis-txt{font-size:.82rem;color:var(--dim);line-height:1.75}
+.avis-bars{margin-top:28px;display:flex;flex-direction:column;gap:8px;max-width:260px}
+.avis-bar-row{display:flex;align-items:center;gap:10px;font-size:.73rem;color:var(--dim)}
+.avis-bar-label{width:20px;text-align:right;flex-shrink:0}
+.avis-bar-track{flex:1;height:5px;background:rgba(245,158,11,.1);border-radius:3px;overflow:hidden}
+.avis-bar-fill{height:100%;background:var(--amber);border-radius:3px;width:0;transition:width 1.5s ease}
+.avis-bar-pct{width:28px;flex-shrink:0}
+
+/* LIVRAISON */
+.livraison{background:var(--bg3)}
+.liv-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.liv-photo-wrap{position:relative;border-radius:18px;overflow:hidden;height:460px}
+.liv-photo-wrap img{width:100%;height:100%;object-fit:cover}
+.liv-badge-circle{position:absolute;bottom:-18px;right:-18px;width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--fire2));display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;color:var(--bg);box-shadow:0 0 36px rgba(245,158,11,.45);animation:pulse-glow 2.5s ease-in-out infinite}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 36px rgba(245,158,11,.45)}50%{box-shadow:0 0 56px rgba(245,158,11,.7)}}
+.lbc-n{font-size:1.9rem;line-height:1}
+.lbc-l{font-size:.58rem;letter-spacing:.1em;text-align:center}
+.liv-txt .s-title{margin-bottom:18px}
+.liv-txt p{color:var(--dim);line-height:1.85;font-size:.9rem}
+.liv-list{margin-top:32px;display:flex;flex-direction:column;gap:13px}
+.liv-item{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid rgba(245,158,11,.07);border-radius:10px;padding:16px 20px;transition:border-color .3s}
+.liv-item:hover{border-color:var(--bd2)}
+.liv-ico{width:48px;height:48px;border-radius:10px;background:rgba(245,158,11,.1);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.liv-item-t{font-family:'Oswald',sans-serif;font-weight:600;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.liv-item-s{font-size:.78rem;color:var(--dim)}
+
+/* COMMANDER */
+.commande{background:var(--bg2);text-align:center}
+.cmd-inner{max-width:800px;margin:0 auto}
+.cmd-inner .s-title{margin-bottom:12px}
+.cmd-inner > p{color:var(--dim);line-height:1.8;margin-bottom:48px}
+.cmd-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.cmd-step{background:var(--card);border:1px solid rgba(245,158,11,.07);border-radius:12px;padding:28px 20px;text-align:center;transition:border-color .3s,transform .3s}
+.cmd-step:hover{border-color:var(--bd2);transform:translateY(-4px)}
+.cmd-step-num{font-family:'Oswald',sans-serif;font-size:3rem;font-weight:700;color:rgba(245,158,11,.15);line-height:1;margin-bottom:12px}
+.cmd-step-title{font-family:'Oswald',sans-serif;font-weight:600;font-size:.88rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.cmd-step-desc{font-size:.78rem;color:var(--dim);line-height:1.65}
+.cmd-tel{display:inline-flex;align-items:center;gap:14px;padding:20px 56px;background:linear-gradient(135deg,var(--amber),var(--fire2));color:var(--bg);font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:7px;box-shadow:0 0 44px rgba(245,158,11,.4);transition:box-shadow .3s,transform .2s}
+.cmd-tel:hover{box-shadow:0 0 64px rgba(245,158,11,.65);transform:translateY(-3px)}
+
+/* HORAIRES */
+.horaires{position:relative;z-index:1;overflow:hidden;padding:80px 52px;background:var(--bg3)}
+.hor-photo-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1600&q=60');background-size:cover;background-position:center;opacity:.055}
+.hor-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.hor-left .s-title{margin-bottom:14px}
+.hor-left p{color:var(--dim);line-height:1.8}
+.hor-left-btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hor-table{width:100%}
+.hor-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(245,158,11,.07);font-size:.88rem}
+.hor-row:last-child{border-bottom:none}
+.hor-day{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hor-time{color:var(--amber);font-weight:600}
+
+/* FOOTER */
+footer{position:relative;z-index:1;background:var(--bg);border-top:1px solid rgba(245,158,11,.1);padding:52px 52px 32px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px;margin-bottom:44px}
+.foot-brand{font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:var(--amber);text-shadow:0 0 18px rgba(245,158,11,.3);display:block;margin-bottom:12px}
+.foot-p{font-size:.82rem;color:var(--dim);line-height:1.8;max-width:280px}
+.foot-socials{display:flex;gap:10px;margin-top:18px}
+.foot-soc{width:38px;height:38px;border-radius:8px;background:var(--card);border:1px solid rgba(245,158,11,.1);display:flex;align-items:center;justify-content:center;transition:border-color .25s,background .25s}
+.foot-soc:hover{border-color:var(--amber);background:rgba(245,158,11,.08)}
+.foot-soc svg{width:15px;height:15px;fill:var(--dim);transition:fill .25s}
+.foot-soc:hover svg{fill:var(--amber)}
+.foot-col h4{font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot-col li{font-size:.82rem;color:var(--dim)}
+.foot-col li a{color:var(--dim);text-decoration:none;transition:color .2s}
+.foot-col li a:hover{color:var(--cream)}
+.foot-bottom{border-top:1px solid rgba(245,158,11,.07);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.foot-copy{font-size:.72rem;color:rgba(254,243,199,.28)}
+.foot-made{font-size:.72rem;color:rgba(254,243,199,.28)}
+.foot-made a{color:var(--amber);text-decoration:none}
+
+/* BADGE */
+.demo-badge{position:fixed;bottom:22px;right:22px;z-index:999;background:var(--amber);color:var(--bg);font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px;border-radius:5px;box-shadow:0 0 24px rgba(245,158,11,.45)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.v{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-32px);transition:opacity .7s,transform .7s}
+.rv-l.v{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(32px);transition:opacity .7s,transform .7s}
+.rv-r.v{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .panel.on{grid-template-columns:repeat(2,1fr)}
+  .liv-inner{grid-template-columns:1fr;gap:48px}
+  .hor-inner{grid-template-columns:1fr;gap:40px}
+  .avis-grid{grid-template-columns:1fr}
+  .sp-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nm{display:none}
+  .burger{display:flex}
+  .sec{padding:64px 20px}
+  .horaires{padding:64px 20px}
+  footer{padding:48px 20px 28px}
+  .menu-head{flex-direction:column;align-items:flex-start}
+  .panel.on{grid-template-columns:1fr}
+  .cmd-steps{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:32px}
+  .foot-bottom{flex-direction:column;text-align:center}
+  .hero-left{padding:110px 20px 60px}
+  .avis-top{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="bokeh"></div>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="#menu"      onclick="closeMob()">Menu</a>
+  <a href="#specials"  onclick="closeMob()">Spéciaux</a>
+  <a href="#livraison" onclick="closeMob()">Livraison</a>
+  <a href="#commande"  onclick="closeMob()">Commander</a>
+</div>
+
+<nav id="nav">
+  <a href="#" class="nl">BAIT'S GRILL</a>
+  <ul class="nm">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specials">Spéciaux</a></li>
+    <li><a href="#livraison">Livraison</a></li>
+    <li><a href="#commande" class="nc">Commander</a></li>
+  </ul>
+  <div class="burger" id="burger" onclick="toggleMob()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg-photo"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-left">
+    <div class="hero-tag">Kebab &amp; Tacos · Persan</div>
+    <h1 class="hero-title">
+      <span class="fire">Le Vrai</span>
+      <span class="white">Kebab</span>
+    </h1>
+    <p class="hero-sub">Viandes marinées, cuites à la broche, servies dans un pain chaud maison. La recette authentique depuis 2012.</p>
+    <div class="hero-badges">
+      <div class="hbadge">⭐ 4.9/5 Google</div>
+      <div class="hbadge">🕐 Jusqu'à minuit</div>
+      <div class="hbadge">🛵 Livraison 30 min</div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#commande" class="btn-amber">Commander maintenant</a>
+      <a href="#menu" class="btn-ghost">Voir le menu</a>
+    </div>
+  </div>
+
+  <!-- Broche 3D canvas -->
+  <div class="hero-right">
+    <div class="broche-scene">
+      <!-- Flammes sous la broche -->
+      <div class="flames" style="bottom:15px">
+        <div class="flame"></div>
+        <div class="flame"></div>
+        <div class="flame"></div>
+      </div>
+      <!-- Canvas -->
+      <canvas id="broche-canvas" width="160" height="400"></canvas>
+      <!-- Vapeur -->
+      <div class="steam-wrap" style="top:-10px">
+        <div class="steam-p" style="left:-12px;height:60px;animation-delay:0s"></div>
+        <div class="steam-p" style="left:4px;height:44px;animation-delay:.9s"></div>
+        <div class="steam-p" style="left:18px;height:72px;animation-delay:1.8s"></div>
+      </div>
+      <div class="broche-label">Broche artisanale</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Kebab maison<span class="tdot">✦</span></span>
+    <span class="ticker-item">Tacos 3 viandes<span class="tdot">✦</span></span>
+    <span class="ticker-item">Sauce secrète<span class="tdot">✦</span></span>
+    <span class="ticker-item">Livraison express<span class="tdot">✦</span></span>
+    <span class="ticker-item">Ouvert jusqu'à minuit<span class="tdot">✦</span></span>
+    <span class="ticker-item">7 jours sur 7<span class="tdot">✦</span></span>
+    <span class="ticker-item">Note 4.9 Google<span class="tdot">✦</span></span>
+    <span class="ticker-item">Broche artisanale<span class="tdot">✦</span></span>
+    <span class="ticker-item">Kebab maison<span class="tdot">✦</span></span>
+    <span class="ticker-item">Tacos 3 viandes<span class="tdot">✦</span></span>
+    <span class="ticker-item">Sauce secrète<span class="tdot">✦</span></span>
+    <span class="ticker-item">Livraison express<span class="tdot">✦</span></span>
+    <span class="ticker-item">Ouvert jusqu'à minuit<span class="tdot">✦</span></span>
+    <span class="ticker-item">7 jours sur 7<span class="tdot">✦</span></span>
+    <span class="ticker-item">Note 4.9 Google<span class="tdot">✦</span></span>
+    <span class="ticker-item">Broche artisanale<span class="tdot">✦</span></span>
+  </div>
+</div>
+
+<!-- ══ MENU ══ -->
+<section class="sec menu" id="menu"><div class="si">
+  <div class="menu-head">
+    <div>
+      <p class="s-tag rv">Notre carte</p>
+      <h2 class="s-title rv">Nos <span class="a">Classiques</span></h2>
+    </div>
+    <div class="tabs rv">
+      <button class="tab on" onclick="tab(this,'kebabs')">Kebabs</button>
+      <button class="tab"    onclick="tab(this,'tacos')">Tacos</button>
+      <button class="tab"    onclick="tab(this,'burgers')">Burgers</button>
+      <button class="tab"    onclick="tab(this,'extras')">Extras</button>
+    </div>
+  </div>
+  <div class="panel on" id="kebabs">
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"><div class="badge badge-fire">⭐ Best</div></div><div class="mcard-body"><div class="mcard-name">Kebab Classique</div><div class="mcard-desc">Pain maison toasté, veau-agneau broche, salade, tomate, oignon, sauce blanche ou harissa.</div><div class="mcard-foot"><div class="mcard-price">6,50€</div><div class="mcard-btn">+</div></div></div></div>
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1513639776629-7b61b0ac49cb?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"><div class="badge badge-xl">XL</div></div><div class="mcard-body"><div class="mcard-name">Kebab XL</div><div class="mcard-desc">Double viande, pain XL, double garniture. Pour les vrais appétits.</div><div class="mcard-foot"><div class="mcard-price">9,90€</div><div class="mcard-btn">+</div></div></div></div>
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"><div class="badge badge-new">Nouveau</div></div><div class="mcard-body"><div class="mcard-name">Kebab Mixte</div><div class="mcard-desc">Poulet grillé + veau, légumes rôtis, fromage fondu, sauce signature.</div><div class="mcard-foot"><div class="mcard-price">8,50€</div><div class="mcard-btn">+</div></div></div></div>
+  </div>
+  <div class="panel" id="tacos">
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"></div><div class="mcard-body"><div class="mcard-name">Tacos Simple</div><div class="mcard-desc">1 viande au choix, frites maison, fromage, sauce blanche ou algérienne.</div><div class="mcard-foot"><div class="mcard-price">7,50€</div><div class="mcard-btn">+</div></div></div></div>
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"><div class="badge badge-fire">🔥 Top</div></div><div class="mcard-body"><div class="mcard-name">Tacos Double</div><div class="mcard-desc">2 viandes, double frites, fromage, 2 sauces. Le préféré de nos clients.</div><div class="mcard-foot"><div class="mcard-price">9,50€</div><div class="mcard-btn">+</div></div></div></div>
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"><div class="badge badge-xl">XXL</div></div><div class="mcard-body"><div class="mcard-name">Tacos Triple</div><div class="mcard-desc">3 viandes, double frites, double fromage, 3 sauces. Pour les légendes.</div><div class="mcard-foot"><div class="mcard-price">12,50€</div><div class="mcard-btn">+</div></div></div></div>
+  </div>
+  <div class="panel" id="burgers">
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"></div><div class="mcard-body"><div class="mcard-name">Burger Classic</div><div class="mcard-desc">Steak haché, cheddar, salade, tomate, oignon, sauce burger maison.</div><div class="mcard-foot"><div class="mcard-price">8,90€</div><div class="mcard-btn">+</div></div></div></div>
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"><div class="badge badge-new">Nouveau</div></div><div class="mcard-body"><div class="mcard-name">Smash Burger</div><div class="mcard-desc">Double smash, double cheddar, cornichons, sauce spéciale. Croustillant garanti.</div><div class="mcard-foot"><div class="mcard-price">11,90€</div><div class="mcard-btn">+</div></div></div></div>
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"></div><div class="mcard-body"><div class="mcard-name">Chicken Burger</div><div class="mcard-desc">Filet de poulet croustillant, coleslaw, pickles, sauce miel-moutarde.</div><div class="mcard-foot"><div class="mcard-price">9,50€</div><div class="mcard-btn">+</div></div></div></div>
+  </div>
+  <div class="panel" id="extras">
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"><div class="badge badge-fire">Incontournable</div></div><div class="mcard-body"><div class="mcard-name">Frites Maison</div><div class="mcard-desc">Fraîches, croustillantes, sel de mer. La base absolue.</div><div class="mcard-foot"><div class="mcard-price">3,00€</div><div class="mcard-btn">+</div></div></div></div>
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"></div><div class="mcard-body"><div class="mcard-name">Nuggets x8</div><div class="mcard-desc">Poulet croustillant maison, sauce barbecue ou blanche.</div><div class="mcard-foot"><div class="mcard-price">4,50€</div><div class="mcard-btn">+</div></div></div></div>
+    <div class="mcard"><div class="mcard-img"><img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80" alt="" loading="lazy"></div><div class="mcard-body"><div class="mcard-name">Boissons</div><div class="mcard-desc">Coca, Fanta, Sprite, eau. Canette 33cl ou bouteille 50cl.</div><div class="mcard-foot"><div class="mcard-price">1,50€</div><div class="mcard-btn">+</div></div></div></div>
+  </div>
+</div></section>
+
+<!-- SPÉCIAUX -->
+<section class="sec specials" id="specials"><div class="si">
+  <p class="s-tag rv">Cette semaine</p>
+  <h2 class="s-title rv">Les <span class="f">Spéciaux</span></h2>
+  <div class="sp-grid rv">
+    <div class="sp-big"><img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy"><div class="sp-big-ov"></div><div class="sp-big-body"><div class="sp-tag2">🔥 Offre de la semaine</div><div class="sp-name">Méga Tacos<br>4 Viandes</div><div class="sp-price">14,90€ <del>18€</del></div></div></div>
+    <div class="sp-side">
+      <div class="sp-card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="sp-card-ov"></div><div class="sp-card-body"><div class="sp-card-name">Menu Étudiant</div><div class="sp-card-price">Kebab + Frites + Boisson — 9,90€</div></div></div>
+      <div class="sp-card"><img src="https://images.unsplash.com/photo-1552895638-f7fe08d2f7d5?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="sp-card-ov"></div><div class="sp-card-body"><div class="sp-card-name">Plateau Famille</div><div class="sp-card-price">4 Kebabs + 4 Frites + 4 Boissons — 34€</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- AVIS -->
+<section class="sec avis"><div class="si">
+  <div class="avis-top">
+    <div><p class="s-tag rv">Avis clients</p><h2 class="s-title rv">Ce qu'ils <span class="a">en pensent</span></h2></div>
+    <div class="rv"><div class="avis-score-big">4.9</div><div class="avis-stars-big">★★★★★</div><div class="avis-count">Basé sur 847 avis Google</div>
+      <div class="avis-bars">
+        <div class="avis-bar-row"><span class="avis-bar-label">5★</span><div class="avis-bar-track"><div class="avis-bar-fill" data-w="92%"></div></div><span class="avis-bar-pct">92%</span></div>
+        <div class="avis-bar-row"><span class="avis-bar-label">4★</span><div class="avis-bar-track"><div class="avis-bar-fill" data-w="6%"></div></div><span class="avis-bar-pct">6%</span></div>
+        <div class="avis-bar-row"><span class="avis-bar-label">3★</span><div class="avis-bar-track"><div class="avis-bar-fill" data-w="2%"></div></div><span class="avis-bar-pct">2%</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="avis-grid">
+    <div class="avis-card rv"><div class="avis-head"><div class="avis-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="" loading="lazy"></div><div><div class="avis-nm">Karim B.</div><div class="avis-dt">Il y a 3 jours</div></div></div><div class="avis-st">★★★★★</div><div class="avis-txt">"Le meilleur kebab de Persan sans hésiter. Le pain toujours chaud, la viande généreuse et la sauce blanche est addictive. J'y reviens chaque semaine !"</div></div>
+    <div class="avis-card rv"><div class="avis-head"><div class="avis-av"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="" loading="lazy"></div><div><div class="avis-nm">Sofia M.</div><div class="avis-dt">Il y a 1 semaine</div></div></div><div class="avis-st">★★★★★</div><div class="avis-txt">"Les tacos triple c'est une tuerie. Livraison ultra rapide, toujours chaud à l'arrivée. Le service est au top et les prix sont vraiment honnêtes."</div></div>
+    <div class="avis-card rv"><div class="avis-head"><div class="avis-av"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80" alt="" loading="lazy"></div><div><div class="avis-nm">Lucas T.</div><div class="avis-dt">Il y a 2 semaines</div></div></div><div class="avis-st">★★★★★</div><div class="avis-txt">"Client depuis 3 ans. La constance dans la qualité c'est rare. Toujours généreux, jamais déçu. Le plateau famille pour les soirées c'est parfait."</div></div>
+  </div>
+</div></section>
+
+<!-- LIVRAISON -->
+<section class="sec livraison" id="livraison"><div class="si"><div class="liv-inner">
+  <div class="liv-photo-wrap rv-l"><img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=800&q=85" alt="" loading="lazy"><div class="liv-badge-circle"><div class="lbc-n">30</div><div class="lbc-l">min max</div></div></div>
+  <div class="liv-txt rv-r">
+    <p class="s-tag">Livraison à domicile</p>
+    <h2 class="s-title">Chaud<br><span class="a">Chez Vous</span></h2>
+    <p>On livre dans tout Persan et les communes voisines. Commande avant minuit — livrée en 30 minutes chrono. Paiement en ligne ou à la livraison.</p>
+    <div class="liv-list">
+      <div class="liv-item"><div class="liv-ico">🛵</div><div><div class="liv-item-t">Livraison express</div><div class="liv-item-s">Persan et alentours — 30 min max garantis</div></div></div>
+      <div class="liv-item"><div class="liv-ico">💳</div><div><div class="liv-item-t">Paiement flexible</div><div class="liv-item-s">CB en ligne, espèces ou CB à la livraison</div></div></div>
+      <div class="liv-item"><div class="liv-ico">📞</div><div><div class="liv-item-t">Commande directe</div><div class="liv-item-s">Un coup de fil suffit — réponse immédiate</div></div></div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- COMMANDER -->
+<section class="sec commande" id="commande"><div class="si"><div class="cmd-inner">
+  <p class="s-tag rv">Commander</p>
+  <h2 class="s-title rv">Simple. <span class="f">Rapide.</span> <span class="a">Délicieux.</span></h2>
+  <p class="rv">Pas d'application. Un coup de fil suffit pour recevoir votre commande chaude en 30 minutes.</p>
+  <div class="cmd-steps">
+    <div class="cmd-step rv"><div class="cmd-step-num">01</div><div class="cmd-step-title">Vous appelez</div><div class="cmd-step-desc">Un seul numéro, une vraie personne décroche. Commande prise en 2 minutes.</div></div>
+    <div class="cmd-step rv"><div class="cmd-step-num">02</div><div class="cmd-step-title">On prépare</div><div class="cmd-step-desc">Broche fraîche, pain toasté, sauces maison. Aucun compromis sur la qualité.</div></div>
+    <div class="cmd-step rv"><div class="cmd-step-num">03</div><div class="cmd-step-title">Vous régalez</div><div class="cmd-step-desc">Livré chaud en 30 min ou récupéré sur place. Satisfait ou remboursé.</div></div>
+  </div>
+  <a href="tel:0600000000" class="cmd-tel rv">📞 &nbsp; Commander maintenant</a>
+</div></div></section>
+
+<!-- HORAIRES -->
+<section class="horaires"><div class="hor-photo-bg"></div>
+  <div class="hor-inner">
+    <div class="hor-left rv-l">
+      <p class="s-tag">Horaires</p>
+      <h2 class="s-title">On est là<br><span class="a">7j/7</span></h2>
+      <p>Sur place et à emporter. Dernière commande livraison à 23h30.</p>
+      <div class="hor-left-btns">
+        <a href="tel:0600000000" class="btn-amber" style="font-size:.76rem;padding:12px 26px">📞 Appeler</a>
+        <a href="https://maps.google.com" target="_blank" class="btn-ghost" style="font-size:.76rem;padding:12px 26px">📍 Itinéraire</a>
+      </div>
+    </div>
+    <div class="rv-r">
+      <div class="hor-table">
+        <div class="hor-row"><span class="hor-day">Lundi</span><span class="hor-time">11h30 – 00h00</span></div>
+        <div class="hor-row"><span class="hor-day">Mardi</span><span class="hor-time">11h30 – 00h00</span></div>
+        <div class="hor-row"><span class="hor-day">Mercredi</span><span class="hor-time">11h30 – 00h00</span></div>
+        <div class="hor-row"><span class="hor-day">Jeudi</span><span class="hor-time">11h30 – 00h00</span></div>
+        <div class="hor-row"><span class="hor-day">Vendredi</span><span class="hor-time">11h30 – 01h00</span></div>
+        <div class="hor-row"><span class="hor-day">Samedi</span><span class="hor-time">11h30 – 01h00</span></div>
+        <div class="hor-row"><span class="hor-day">Dimanche</span><span class="hor-time">12h00 – 23h30</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <span class="foot-brand">BAIT'S GRILL</span>
+      <p class="foot-p">Le kebab & tacos de référence à Persan. Viandes fraîches à la broche, sauces maison, livraison express depuis 2012.</p>
+      <div class="foot-socials">
+        <a href="#" class="foot-soc"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="#" class="foot-soc"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-col"><h4>Menu</h4><ul><li><a href="#menu">Kebabs</a></li><li><a href="#menu">Tacos</a></li><li><a href="#menu">Burgers</a></li><li><a href="#specials">Offres spéciales</a></li></ul></div>
+    <div class="foot-col"><h4>Contact</h4><ul><li>📞 06 00 00 00 00</li><li>📍 Persan</li><li>⏰ 7j/7 jusqu'à minuit</li><li><a href="#">WhatsApp</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">© 2026 BAIT'S GRILL. Tous droits réservés.</div>
+    <div class="foot-made">Site réalisé par <a href="https://4thavenue.fr">4th Avenue</a> · 4thavenue.fr</div>
+  </div>
+</footer>
+
+<div class="demo-badge">⚡ Démo 4th Avenue</div>
+
+<script>
+/* ══ BROCHE 3D CANVAS ══
+   Technique : la silhouette du cône est FIXE.
+   Ce qui tourne = la texture lumineuse sur la surface.
+   Un point X sur le cône visible correspond à l'angle
+   theta = asin((x-cx)/r) sur le cylindre.
+   La couleur = f(theta + rotation_time).
+   Résultat : la broche a toujours de l'épaisseur, elle ne disparaît jamais.
+*/
+(function(){
+  const canvas = document.getElementById('broche-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2;
+
+  // Géométrie du cône döner
+  const topY    = 18;   // haut du cône
+  const botY    = H-50; // bas (juste au-dessus des flammes)
+  const topR    = 62;   // rayon max en haut (large)
+  const botR    = 20;   // rayon min en bas (pointe)
+
+  // Spit (tige) — toujours visible
+  function drawSpit(){
+    // Tige principale
+    const g = ctx.createLinearGradient(cx-3, 0, cx+5, 0);
+    g.addColorStop(0,   '#555');
+    g.addColorStop(0.3, '#ccc');
+    g.addColorStop(0.6, '#aaa');
+    g.addColorStop(1,   '#444');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.roundRect(cx-3, topY-18, 6, H-20, 3);
+    ctx.fill();
+    // Tête chromée
+    const capG = ctx.createRadialGradient(cx-1, topY-22, 1, cx, topY-18, 9);
+    capG.addColorStop(0, '#eee');
+    capG.addColorStop(1, '#888');
+    ctx.fillStyle = capG;
+    ctx.beginPath();
+    ctx.arc(cx, topY-18, 8, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  // Couleur de la viande selon l'angle de surface et la tranche y
+  function meatColor(surfaceAngle, frac){
+    // surfaceAngle : angle sur la surface du cône (0 = face, PI = dos)
+    // frac : 0=haut, 1=bas
+
+    // lumière vient du haut-gauche (~135°)
+    const lightDir = -0.4; // en radians depuis la normale
+    const diff = Math.cos(surfaceAngle - lightDir); // -1 à 1
+
+    // Couleurs de base de la viande döner
+    // plus cuit/sombre sur les bords, doré au milieu
+    const burnFactor = Math.pow(frac, 0.6); // plus grillé en bas
+
+    // Teintes : très sombre → brun foncé → brun grillé → doré/roux
+    const r = Math.round(lerp(45,  220, Math.max(0, diff*0.7+0.3)) * (1-burnFactor*0.35));
+    const g = Math.round(lerp(18,  90,  Math.max(0, diff*0.6+0.2)) * (1-burnFactor*0.4));
+    const b = Math.round(lerp(3,   18,  Math.max(0, diff*0.4+0.1)) * (1-burnFactor*0.3));
+
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function lerp(a, b, t){ return a + (b-a)*Math.max(0,Math.min(1,t)) }
+
+  // Lignes de grill — marques horizontales sombres
+  function isGrillLine(y, frac){
+    const spacing = 18;
+    const lineY = (y % spacing);
+    return lineY < 2.5;
+  }
+
+  let startTime = null;
+
+  function draw(ts){
+    if(!startTime) startTime = ts;
+    const elapsed = (ts - startTime) / 1000;
+    // Vitesse de rotation : 0.7 tour/sec
+    const rotAngle = elapsed * 0.7 * Math.PI * 2;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // ── Dessiner le cône slice par slice (1px de hauteur) ──
+    const nRows = botY - topY;
+
+    for(let row = 0; row < nRows; row++){
+      const frac = row / nRows;
+      const y    = topY + row;
+      const r    = topR * (1-frac) + botR * frac;
+
+      if(r < 2) continue;
+
+      // Pour chaque pixel horizontal dans cette rangée
+      // On calcule l'angle de surface et donc la couleur
+      // x va de cx-r à cx+r
+      const xLeft  = Math.floor(cx - r);
+      const xRight = Math.ceil(cx + r);
+      const width  = xRight - xLeft;
+
+      // Créer un ImageData pour cette rangée
+      const imgData = ctx.createImageData(width, 1);
+      const pixels  = imgData.data;
+
+      for(let px = 0; px < width; px++){
+        const x = xLeft + px;
+        const dx = (x - cx) / r; // -1 à +1
+
+        if(Math.abs(dx) > 1){ pixels[px*4+3]=0; continue; }
+
+        // angle de surface sur ce point (vue de face)
+        // theta = 0 sur le bord gauche, PI/2 au centre, PI sur le bord droit
+        // On utilise asin pour avoir l'angle de la normale de surface
+        const theta_surface = Math.asin(dx); // -PI/2 à PI/2 (face avant)
+
+        // On y ajoute la rotation en cours → quel angle de la broche est face à nous
+        const surfaceAngle = theta_surface - rotAngle;
+
+        // Couleur de base
+        let color = meatColor(surfaceAngle, frac);
+
+        // Parse la couleur pour la modifier
+        const m = color.match(/rgb\((\d+),(\d+),(\d+)\)/);
+        let rv = parseInt(m[1]), gv = parseInt(m[2]), bv = parseInt(m[3]);
+
+        // Lignes de grill (marques sombres horizontales)
+        if(isGrillLine(y, frac)){
+          const grillIntensity = Math.max(0, Math.cos(surfaceAngle)) * 0.7;
+          rv = Math.round(rv * (1 - grillIntensity * 0.6));
+          gv = Math.round(gv * (1 - grillIntensity * 0.65));
+          bv = Math.round(bv * (1 - grillIntensity * 0.5));
+        }
+
+        // Reflet spéculaire (brillance de la graisse)
+        const specAngle = Math.abs(surfaceAngle + 0.3);
+        if(specAngle < 0.18){
+          const spec = (1 - specAngle/0.18);
+          rv = Math.min(255, rv + Math.round(spec*spec * 80));
+          gv = Math.min(255, gv + Math.round(spec*spec * 50));
+          bv = Math.min(255, bv + Math.round(spec*spec * 15));
+        }
+
+        // Ombrage sur les bords (effet cylindrique)
+        const edgeFade = Math.sqrt(1 - dx*dx); // 0 sur les bords, 1 au centre
+        const edgeDarken = Math.pow(edgeFade, 0.35);
+        rv = Math.round(rv * edgeDarken);
+        gv = Math.round(gv * edgeDarken);
+        bv = Math.round(bv * edgeDarken);
+
+        pixels[px*4+0] = rv;
+        pixels[px*4+1] = gv;
+        pixels[px*4+2] = bv;
+        pixels[px*4+3] = 255;
+      }
+
+      ctx.putImageData(imgData, xLeft, y);
+    }
+
+    // Ellipse du dessus (tranche supérieure visible)
+    const topEllipseRy = Math.max(3, topR * 0.22);
+    const topEllipseG = ctx.createRadialGradient(cx-8, topY, 2, cx, topY, topR);
+    topEllipseG.addColorStop(0, '#d4701a');
+    topEllipseG.addColorStop(0.5, '#8b3a0f');
+    topEllipseG.addColorStop(1, '#3d1500');
+    ctx.fillStyle = topEllipseG;
+    ctx.beginPath();
+    ctx.ellipse(cx, topY, topR, topEllipseRy, 0, 0, Math.PI*2);
+    ctx.fill();
+
+    // Ellipse du dessous
+    const botEllipseRy = Math.max(2, botR * 0.3);
+    ctx.fillStyle = '#2a0e00';
+    ctx.beginPath();
+    ctx.ellipse(cx, botY, botR, botEllipseRy, 0, 0, Math.PI*2);
+    ctx.fill();
+
+    // Spit par-dessus
+    drawSpit();
+
+    requestAnimationFrame(draw);
+  }
+
+  requestAnimationFrame(draw);
+})();
+
+/* ══ NAV SCROLL ══ */
+window.addEventListener('scroll', ()=>
+  document.getElementById('nav').classList.toggle('scrolled', scrollY>60));
+
+/* ══ BURGER MOBILE ══ */
+function toggleMob(){
+  document.getElementById('burger').classList.toggle('open');
+  document.getElementById('mobMenu').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('mobMenu').classList.contains('open')?'hidden':'';
+}
+function closeMob(){
+  document.getElementById('burger').classList.remove('open');
+  document.getElementById('mobMenu').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ══ TABS ══ */
+function tab(el,id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+
+/* ══ SCROLL REVEAL ══ */
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')}),{threshold:.1});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>ob.observe(el));
+
+/* ══ AVIS BARS ══ */
+const barOb=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.avis-bar-fill').forEach(b=>b.style.width=b.dataset.w)})},{threshold:.3});
+const av=document.querySelector('.avis');
+if(av)barOb.observe(av);
+</script>
+</body>
+</html>
